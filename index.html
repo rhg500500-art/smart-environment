@@ -1,20 +1,900 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>실내 환경 관리 시스템</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#f3f6f4">
+
+<title>Smart Environment</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6f4;
+    color: #20342e;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Noto Sans KR", Arial, sans-serif;
+    word-break: keep-all;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #138364;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 26px;
+    letter-spacing: -1px;
+    margin: 0 0 24px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 22px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.045);
+}
+
+.status-card {
+    background: #def3e7;
+    color: #147653;
+    transition: 0.3s;
+}
+
+.status-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.live {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.state {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 17px 0 10px;
+}
+
+.score {
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.label {
+    color: #697b75;
+    font-size: 14px;
+}
+
+.value {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin: 15px 0 8px;
+}
+
+.detail {
+    font-size: 13px;
+    color: #789087;
+}
+
+.people-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.people-value {
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.section {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 28px 0 14px;
+}
+
+.agent-card {
+    border: 1px solid #deebe5;
+}
+
+.message {
+    font-size: 15px;
+    color: #62776e;
+    line-height: 1.7;
+}
+
+.suggestion {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.buttons {
+    display: none;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 17px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.yes {
+    background: #138565;
+    color: white;
+    flex: 1;
+}
+
+.no {
+    background: #edf1ef;
+    color: #52635e;
+    flex: 1;
+}
+
+.stop {
+    width: 100%;
+    background: #ffe6e6;
+    color: #bd3737;
+    display: none;
+    margin-top: 16px;
+}
+
+.result {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: #138565;
+    line-height: 1.6;
+}
+
+.logout {
+    background: transparent;
+    color: #7a8c84;
+    font-size: 13px;
+    padding: 5px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #81918a;
+    line-height: 2;
+    margin-top: 24px;
+}
+
+.login-box {
+    margin-top: 15vh;
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-icon {
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #dce5e0;
+    border-radius: 13px;
+    font-size: 16px;
+    margin-bottom: 14px;
+    background: #f8faf9;
+    outline: none;
+}
+
+input:focus {
+    border-color: #138565;
+}
+
+.login-button {
+    width: 100%;
+    background: #138565;
+    color: white;
+    margin-top: 5px;
+}
+
+.error {
+    color: #c43b3b;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+#dashboard {
+    display: none;
+}
+
+</style>
+
 </head>
-<body style="text-align:center; padding-top:100px;
-             background:#f1f5f3; font-family:sans-serif;">
 
-    <h2 style="color:#168565;">
-        🌿 실내 환경 관리 시스템
-    </h2>
+<body>
 
-    <p>웹사이트 연결 성공!</p>
-    <p>실시간 환경 데이터 연동 준비 중</p>
+<div class="container">
+
+    <!-- 로그인 페이지 -->
+
+    <div id="loginPage" class="login-box">
+
+        <div class="login-title">
+
+            <div class="login-icon">🌿</div>
+
+            <h1>Smart Environment</h1>
+
+            <div class="detail">
+                영상 기반 지능형 실내 환경 관리 시스템
+            </div>
+
+        </div>
+
+        <form class="card" id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="이메일"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="비밀번호"
+                autocomplete="current-password"
+                required
+            >
+
+            <button
+                class="login-button"
+                type="submit">
+                로그인
+            </button>
+
+            <div class="error" id="loginError"></div>
+
+        </form>
+
+    </div>
+
+
+    <!-- 메인 대시보드 -->
+
+    <div id="dashboard">
+
+        <div class="header">
+
+            <div class="brand">
+                🌿 SMART ENVIRONMENT
+            </div>
+
+            <button class="logout" id="logout">
+                로그아웃
+            </button>
+
+        </div>
+
+        <h1>실내 환경 관리 시스템</h1>
+
+        <div class="card status-card" id="statusCard">
+
+            <div class="status-top">
+
+                <div>현재 실내 환경</div>
+
+                <div class="live" id="live">
+                    연결 중
+                </div>
+
+            </div>
+
+            <div class="state" id="state">
+                측정 중
+            </div>
+
+            <div class="score">
+                환경 위험 점수
+                <strong id="score">--</strong>
+            </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="label">
+                    🌡️ 실내 온도
+                </div>
+
+                <div class="value" id="temperature">
+                    --
+                </div>
+
+                <div class="detail" id="tempState">
+                    --
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="label">
+                    💧 실내 습도
+                </div>
+
+                <div class="value" id="humidity">
+                    --
+                </div>
+
+                <div class="detail" id="humState">
+                    --
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card people-card">
+
+            <div>
+
+                <div class="label">
+                    👥 현재 재실 인원
+                </div>
+
+                <div class="detail"
+                     id="scanStatus"
+                     style="margin-top:9px">
+                    실내 스캔 중
+                </div>
+
+            </div>
+
+            <div class="people-value" id="people">
+                --명
+            </div>
+
+        </div>
+
+        <div class="section">
+            에이전트 행동 제안
+        </div>
+
+        <div class="card agent-card">
+
+            <div class="message" id="message">
+                환경 분석 중
+            </div>
+
+            <div class="suggestion" id="suggestion">
+                잠시 기다려 주세요.
+            </div>
+
+            <div class="buttons" id="buttons">
+
+                <button class="yes" id="yes">
+                    YES
+                </button>
+
+                <button class="no" id="no">
+                    NO
+                </button>
+
+            </div>
+
+            <div class="result" id="result"></div>
+
+            <button class="stop" id="stop">
+                작동 중지
+            </button>
+
+        </div>
+
+        <div class="footer">
+
+            마지막 업데이트
+            <span id="updated">--</span>
+
+            <br>
+
+            시험 모드 · 실제 장치 출력 비활성화
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    set,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+
+// =====================================
+// Firebase 설정
+// =====================================
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyAEOutNZKVX2y8-JqBZ2eQrJwB7FTpIZIQ",
+
+    authDomain: "smart-environment-d42b6.firebaseapp.com",
+
+    databaseURL: "https://smart-environment-d42b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId: "smart-environment-d42b6",
+
+    storageBucket: "smart-environment-d42b6.firebasestorage.app",
+
+    messagingSenderId: "149381667029",
+
+    appId: "1:149381667029:web:924e7d11a9591ce658aa5c"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getDatabase(app);
+
+const el = id => document.getElementById(id);
+
+const userUID = "IHTH3m0QrNR4gjmFTwpharHZzYR2";
+
+let environment = null;
+let agent = null;
+let devices = null;
+
+let subscriptions = [];
+
+let connected = false;
+let offset = 0;
+let sending = false;
+
+
+// =====================================
+// 로그인
+// =====================================
+
+el("loginForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const email = el("email").value.trim();
+
+    const password = el("password").value;
+
+    el("loginError").textContent = "";
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+    } catch (error) {
+
+        el("loginError").textContent =
+            "로그인에 실패했습니다. 계정과 비밀번호를 확인해 주세요.";
+
+    }
+
+});
+
+
+// =====================================
+// 로그아웃
+// =====================================
+
+el("logout").onclick = async () => {
+
+    await signOut(auth);
+
+};
+
+
+// =====================================
+// 로그인 상태 확인
+// =====================================
+
+onAuthStateChanged(auth, async user => {
+
+    subscriptions.forEach(unsubscribe => unsubscribe());
+
+    subscriptions = [];
+
+    environment = null;
+    agent = null;
+    devices = null;
+    connected = false;
+
+    updateScreen();
+
+    if (user && user.uid === userUID) {
+
+        el("password").value = "";
+
+        el("loginPage").style.display = "none";
+
+        el("dashboard").style.display = "block";
+
+        listenData();
+
+    } else {
+
+        el("loginPage").style.display = "block";
+
+        el("dashboard").style.display = "none";
+
+        if (user) {
+
+            await signOut(auth);
+
+            el("loginError").textContent =
+                "스마트폰 사용자 계정으로 로그인해 주세요.";
+        }
+
+    }
+
+});
+
+
+// =====================================
+// Firebase 실시간 데이터 수신
+// =====================================
+
+function listenData() {
+
+    const listen = (path, callback) => {
+
+        const unsubscribe = onValue(
+
+            ref(db, path),
+
+            snapshot => {
+
+                callback(snapshot.val());
+
+                updateScreen();
+
+            },
+
+            error => {
+
+                connected = false;
+
+                updateScreen();
+
+                console.error(error.code);
+            }
+
+        );
+
+        subscriptions.push(unsubscribe);
+
+    };
+
+    listen(".info/connected", value => {
+        connected = value === true;
+    });
+
+    listen(".info/serverTimeOffset", value => {
+        offset = value || 0;
+    });
+
+    listen("environment", value => {
+        environment = value;
+    });
+
+    listen("agent", value => {
+        agent = value;
+    });
+
+    listen("devices", value => {
+        devices = value;
+    });
+
+}
+
+
+// =====================================
+// 실시간 연결 상태 확인
+// =====================================
+
+function isOnline() {
+
+    if (!connected || !environment || !agent || !devices) {
+        return false;
+    }
+
+    const now = Date.now() + offset;
+
+    return devices.online === true
+        && now - environment.updatedAt < 20000
+        && now - agent.updatedAt < 20000
+        && now - devices.updatedAt < 20000;
+
+}
+
+
+// =====================================
+// 오프라인 상태
+// =====================================
+
+function offline() {
+
+    el("live").textContent = "● OFFLINE";
+
+    el("state").textContent = "수신 대기";
+
+    el("statusCard").style.background = "#e6ebe9";
+
+    el("statusCard").style.color = "#6a7c75";
+
+    el("message").textContent =
+        "라즈베리파이 연결 상태를 확인해 주세요.";
+
+    el("suggestion").textContent =
+        "최신 환경 데이터 수신을 기다리고 있습니다.";
+
+    el("buttons").style.display = "none";
+
+    el("stop").style.display = "none";
+
+    el("result").textContent = "";
+
+    [
+        "temperature",
+        "humidity",
+        "people",
+        "score",
+        "tempState",
+        "humState",
+        "scanStatus",
+        "updated"
+    ].forEach(id => el(id).textContent = "--");
+
+}
+
+
+// =====================================
+// 화면 갱신
+// =====================================
+
+function updateScreen() {
+
+    if (!isOnline()) {
+
+        offline();
+
+        return;
+    }
+
+    const e = environment;
+
+    el("live").textContent = "● LIVE";
+
+    el("temperature").textContent =
+        Number(e.temperature).toFixed(1) + "°C";
+
+    el("humidity").textContent =
+        Number(e.humidity).toFixed(1) + "%";
+
+    el("people").textContent =
+        e.people + "명";
+
+    el("tempState").textContent = e.tempState;
+
+    el("humState").textContent = e.humState;
+
+    el("state").textContent = e.state;
+
+    el("score").textContent =
+        Number(e.score).toFixed(1);
+
+    el("scanStatus").textContent = e.scanStatus;
+
+    el("message").textContent = agent.message;
+
+    el("suggestion").textContent = agent.suggestion;
+
+    el("updated").textContent =
+        new Date(e.updatedAt).toLocaleTimeString("ko-KR");
+
+    const card = el("statusCard");
+
+    if (e.state === "쾌적") {
+
+        card.style.background = "#def3e7";
+        card.style.color = "#147653";
+
+    } else if (e.state === "주의") {
+
+        card.style.background = "#fff0ca";
+        card.style.color = "#946400";
+
+    } else {
+
+        card.style.background = "#ffe1df";
+        card.style.color = "#bd3535";
+
+    }
+
+    el("buttons").style.display =
+        agent.decision === "pending"
+        ? "flex" : "none";
+
+    el("stop").style.display =
+        agent.decision === "approved"
+        ? "block" : "none";
+
+    const messages = {
+
+        approved: "✓ 작동 승인 완료 · 시험 모드",
+
+        rejected: "제안을 거절했습니다.",
+
+        stopped: "작동을 중지했습니다.",
+
+        pending: "",
+
+        none: ""
+
+    };
+
+    el("result").textContent = sending
+        ? "승인 결과 전송 중..."
+        : (messages[agent.decision] || "");
+
+}
+
+
+// =====================================
+// YES / NO / STOP 명령 전송
+// =====================================
+
+async function sendDecision(choice) {
+
+    if (!isOnline() || sending) {
+        return;
+    }
+
+    if (choice !== "stop" &&
+        agent.decision !== "pending") {
+        return;
+    }
+
+    const proposalId = agent.proposalId;
+
+    sending = true;
+
+    el("yes").disabled = true;
+    el("no").disabled = true;
+    el("stop").disabled = true;
+
+    updateScreen();
+
+    try {
+
+        await set(ref(db, "control"), {
+
+            decision: choice,
+
+            proposalId: proposalId,
+
+            timestamp: serverTimestamp()
+
+        });
+
+        el("result").textContent =
+            "명령 전송 완료. 라즈베리파이 응답 대기 중";
+
+    } catch (error) {
+
+        alert("명령 전송 실패. 권한과 연결 상태를 확인해 주세요.");
+
+    } finally {
+
+        sending = false;
+
+        el("yes").disabled = false;
+        el("no").disabled = false;
+        el("stop").disabled = false;
+
+    }
+
+}
+
+el("yes").onclick = () => sendDecision("yes");
+
+el("no").onclick = () => sendDecision("no");
+
+el("stop").onclick = () => sendDecision("stop");
+
+
+// 연결 끊김 감지
+setInterval(updateScreen, 3000);
+
+</script>
 
 </body>
 </html>
